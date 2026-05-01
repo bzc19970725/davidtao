@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陶喆 David Tao — 历代专辑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   CSS VARIABLES — per DESIGN.md §2
+   ============================================================ */
+:root {
+  --bg: #0D0B08;
+  --bg-warm: #12100C;
+  --surface: rgba(255,248,240,0.04);
+  --surface-alt: rgba(255,248,240,0.06);
+  --surface-hover: rgba(255,248,240,0.10);
+  --border: rgba(200,164,92,0.18);
+  --border-hover: rgba(200,164,92,0.40);
+  --border-subtle: rgba(255,248,240,0.08);
+  --text: #F5F0E8;
+  --text-secondary: #A09888;
+  --text-tertiary: #6B6560;
+  --accent: #C8A45C;
+  --accent-light: #D4B978;
+  --accent-dark: #A07838;
+  --bg-rgb: 13,11,8;
+  --accent-rgb: 200,164,92;
+  --text-rgb: 245,240,232;
+  --shadow-card: 0 1px 2px rgba(0,0,0,0.4), 0 0 0 1px rgba(200,164,92,0.10);
+  --shadow-elevated: 0 4px 16px rgba(0,0,0,0.5), 0 0 0 1px rgba(200,164,92,0.15);
+  --shadow-glow: 0 0 20px rgba(200,164,92,0.12);
+  --radius: 4px;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--text);font-family:'Noto Sans SC','DM Sans',sans-serif;font-size:16px;line-height:1.75;letter-spacing:0.02em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+[id]{scroll-margin-top:80px}
+::selection{background:rgba(200,164,92,0.25);color:var(--text)}
+
+/* ============================================================
+   CONTAINER — per DESIGN.md §5
+   ============================================================ */
+.container{max-width:1280px;margin:0 auto;padding:0 2rem}
+.container--narrow{max-width:800px}
+
+/* ============================================================
+   NAVIGATION — per DESIGN.md §4
+   ============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1.25rem 0;
+  background:transparent;
+  transition:all 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.nav--scrolled{
+  background:rgba(13,11,8,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:0.75rem 0;
+}
+.nav__inner{
+  max-width:1280px;margin:0 auto;padding:0 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav__logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;font-weight:900;
+  color:var(--accent);text-decoration:none;
+  letter-spacing:0.02em;
+}
+.nav__links{display:flex;align-items:center;gap:2.5rem;list-style:none}
+.nav__link{
+  color:var(--text-secondary);text-decoration:none;
+  font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;
+  transition:color 0.25s ease;position:relative;
+}
+.nav__link::after{
+  content:'';position:absolute;bottom:-4px;left:0;
+  width:0;height:1px;background:var(--accent);
+  transition:width 0.25s ease;
+}
+.nav__link:hover,.nav__link:focus-visible{color:var(--text)}
+.nav__link:hover::after,.nav__link:focus-visible::after{width:100%}
+.nav__link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.nav__hamburger{
+  display:none;flex-direction:column;gap:4px;
+  background:none;border:none;cursor:pointer;padding:8px;
+  min-width:44px;min-height:44px;align-items:center;justify-content:center;
+}
+.nav__hamburger span{
+  display:block;width:20px;height:1.5px;
+  background:var(--text);transition:all 0.3s ease;
+}
+.nav__hamburger:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+
+/* ============================================================
+   HERO — per DESIGN.md §5, §7
+   ============================================================ */
+.hero{
+  position:relative;min-height:100svh;display:flex;
+  align-items:center;justify-content:center;overflow:hidden;
+  --mx:50%;--my:50%;
+  background:
+    radial-gradient(circle 700px at var(--mx) var(--my), rgba(200,164,92,0.07), transparent 60%),
+    var(--bg);
+}
+.hero__glow{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 800px 500px at 50% 40%, rgba(200,164,92,0.05), transparent 70%);
+  will-change:transform,opacity;
+}
+.hero__content{
+  position:relative;z-index:2;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:1.25rem;
+  padding:6rem 1rem 3rem;
+}
+.hero__eyebrow{
+  font-family:'DM Sans',sans-serif;font-size:0.6875rem;font-weight:500;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--accent);opacity:0;
+  animation:fadeInUp 0.8s 0.2s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+.hero__title{
+  font-family:'Playfair Display','Noto Serif SC',serif;
+  font-size:clamp(2.5rem, 7vw, 7rem);font-weight:900;
+  line-height:1.08;letter-spacing:-0.01em;
+  background:linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 30%, var(--accent-dark) 80%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  max-width:900px;
+}
+.hero__title .char{display:inline-block}
+.hero__title .char{opacity:0;animation:charIn 0.5s cubic-bezier(0.16,1,0.3,1) forwards}
+.hero__subtitle{
+  font-family:'Noto Sans SC','DM Sans',sans-serif;
+  font-size:clamp(0.9375rem, 1.5vw, 1.125rem);font-weight:300;
+  color:var(--text-secondary);max-width:560px;line-height:1.8;letter-spacing:0.03em;
+  opacity:0;animation:fadeInUp 0.8s 0.6s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+.hero__cards{
+  display:flex;gap:1.25rem;margin-top:2rem;flex-wrap:wrap;justify-content:center;
+  opacity:0;animation:fadeInUp 0.8s 0.85s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+
+/* Feature card */
+.feat-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.5rem 1.75rem;text-align:left;min-width:200px;max-width:240px;flex:1;
+  transition:all 0.35s cubic-bezier(0.16,1,0.3,1);
+  cursor:default;
+}
+.feat-card:hover{
+  background:var(--surface-hover);border-color:var(--border-hover);
+  transform:translateY(-4px);box-shadow:var(--shadow-elevated);
+}
+.feat-card__icon{width:32px;height:32px;color:var(--accent);margin-bottom:0.75rem}
+.feat-card__label{
+  font-family:'DM Sans',sans-serif;font-size:0.6875rem;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--text-tertiary);
+  margin-bottom:0.25rem;
+}
+.feat-card__title{
+  font-family:'Noto Serif SC',serif;font-size:1.125rem;font-weight:600;
+  color:var(--text);line-height:1.4;
+}
+
+/* Scroll hint */
+.hero__scroll-hint{
+  position:absolute;bottom:2.5rem;left:50%;translate:-50% 0;
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+  opacity:0;animation:fadeIn 0.8s 1.2s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+.hero__scroll-hint span{
+  font-family:'DM Sans',sans-serif;font-size:0.625rem;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--text-tertiary);
+}
+.hero__scroll-line{
+  width:1px;height:36px;background:linear-gradient(180deg, var(--accent), transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+
+/* Decorative record */
+.hero__record{
+  position:absolute;right:-60px;top:15%;width:320px;height:320px;pointer-events:none;
+  opacity:0.12;
+}
+.hero__record::before{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,
+    var(--bg) 0deg 8deg, rgba(200,164,92,0.3) 8deg 9deg,
+    var(--bg) 9deg 17deg, rgba(200,164,92,0.3) 17deg 18deg,
+    var(--bg) 18deg 26deg, rgba(200,164,92,0.3) 26deg 27deg,
+    var(--bg) 27deg 360deg
+  );
+}
+.hero__record::after{
+  content:'';position:absolute;top:50%;left:50%;translate:-50% -50%;
+  width:60px;height:60px;border-radius:50%;
+  background:radial-gradient(circle, var(--accent) 0%, var(--accent-dark) 40%, var(--bg) 42%, var(--bg) 100%);
+  box-shadow:0 0 30px rgba(200,164,92,0.25);
+}
+
+/* ============================================================
+   ERA SECTIONS
+   ============================================================ */
+.era-section{padding:clamp(3rem, 6vw, 7rem) 0}
+
+/* Era Divider — per DESIGN.md §4 */
+.era-divider{
+  display:flex;align-items:center;gap:1.5rem;margin-bottom:3rem;
+}
+.era-divider__label{
+  font-family:'Playfair Display','Noto Serif SC',serif;
+  font-size:clamp(1.25rem, 2.5vw, 1.75rem);font-weight:700;
+  color:var(--accent);white-space:nowrap;
+}
+.era-divider__years{
+  font-family:'DM Sans',sans-serif;font-size:0.8125rem;font-weight:400;
+  color:var(--text-tertiary);white-space:nowrap;
+}
+.era-divider__line{
+  flex:1;height:1px;
+  background:linear-gradient(90deg, rgba(200,164,92,0.35), transparent);
+}
+
+/* Album Grid — per DESIGN.md §5 */
+.album-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+  gap:1.5rem;
+}
+
+/* ============================================================
+   ALBUM CARD — per DESIGN.md §4
+   ============================================================ */
+.album-card{
+  display:flex;flex-direction:column;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;transition:all 0.35s cubic-bezier(0.16,1,0.3,1);
+  cursor:pointer;position:relative;
+}
+.album-card:hover{
+  background:var(--surface-hover);border-color:var(--border-hover);
+  transform:translateY(-4px);box-shadow:var(--shadow-elevated);
+}
+.album-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.album-card__cover-wrap{aspect-ratio:1/1;overflow:hidden;position:relative;min-height:0}
+.album-card__cover-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.album-card__cover{
+  display:block;width:100%;height:100%;object-fit:cover;
+  filter:brightness(0.92);transition:filter 0.4s ease, transform 0.5s ease;
+}
+.album-card:hover .album-card__cover{filter:brightness(1.05);transform:scale(1.04)}
+.album-card__play{
+  position:absolute;bottom:0.75rem;right:0.75rem;
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(200,164,92,0.9);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;translate:0 8px;transition:all 0.3s ease;
+}
+.album-card:hover .album-card__play{opacity:1;translate:0 0}
+.album-card__play:hover{background:var(--accent-light);transform:scale(1.1)}
+.album-card__play svg{width:16px;height:16px;color:var(--bg);margin-left:2px}
+.album-card__info{padding:1rem 1.125rem;display:flex;flex-direction:column;gap:0.3rem}
+.album-card__title{
+  font-family:'Noto Serif SC','Playfair Display',serif;
+  font-size:1rem;font-weight:600;color:var(--text);line-height:1.35;
+}
+.album-card__title-en{
+  font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:400;
+  color:var(--text-tertiary);margin-top:-0.15rem;
+}
+.album-card__meta{
+  display:flex;align-items:center;gap:0.75rem;
+  font-family:'DM Sans',sans-serif;font-size:0.75rem;color:var(--text-tertiary);
+  margin-top:0.25rem;
+}
+/* Star rating */
+.stars{display:inline-flex;gap:2px;color:var(--accent);font-size:0.75rem}
+.stars__empty{color:var(--text-tertiary)}
+/* Badge */
+.badge{
+  display:inline-flex;align-items:center;padding:0.15rem 0.55rem;
+  font-family:'DM Sans',sans-serif;font-size:0.625rem;font-weight:600;
+  letter-spacing:0.08em;text-transform:uppercase;border-radius:2px;
+}
+.badge--gold{background:rgba(200,164,92,0.12);color:var(--accent-light);border:1px solid rgba(200,164,92,0.22)}
+.badge--new{background:var(--accent);color:var(--bg)}
+
+/* Featured album (larger first card) */
+.album-grid--has-featured .album-card:first-child{
+  grid-row:span 2;
+}
+.album-grid--has-featured .album-card:first-child .album-card__cover-wrap{
+  flex:1;aspect-ratio:auto;min-height:0;
+}
+.album-grid--has-featured .album-card:first-child .album-card__title{
+  font-size:1.25rem;
+}
+
+/* ============================================================
+   SPOTLIGHT GLARE on hover (per DESIGN.md §7)
+   ============================================================ */
+.album-card--glare::before{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(600px circle at var(--gx,50%) var(--gy,50%), rgba(255,255,255,0.06), transparent 40%);
+  opacity:0;transition:opacity 0.3s ease;
+}
+.album-card--glare:hover::before{opacity:1}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{
+  padding:3rem 0;border-top:1px solid var(--border-subtle);
+  text-align:center;
+}
+.footer__text{
+  font-family:'DM Sans',sans-serif;font-size:0.75rem;color:var(--text-tertiary);
+  letter-spacing:0.04em;
+}
+.footer__credit{color:var(--text-secondary);margin-top:0.5rem}
+.footer__credit a{color:var(--accent);text-decoration:none}
+.footer__credit a:hover{text-decoration:underline}
+
+/* ============================================================
+   ANIMATION KEYFRAMES
+   ============================================================ */
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn{
+  from{opacity:0}to{opacity:1}
+}
+@keyframes charIn{
+  from{opacity:0;transform:translateY(18px);filter:blur(4px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+@keyframes scrollPulse{
+  0%,100%{opacity:0.3;transform:scaleY(1)}
+  50%{opacity:1;transform:scaleY(1.3)}
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal{
+  opacity:0;transform:translateY(40px);
+  transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1),
+             transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.in-view{opacity:1;transform:translateY(0)}
+.reveal--fade{opacity:0;transition:opacity 0.6s cubic-bezier(0.16,1,0.3,1)}
+.reveal--fade.in-view{opacity:1}
+
+/* Card stagger delays */
+.album-card.reveal:nth-child(1){transition-delay:0s}
+.album-card.reveal:nth-child(2){transition-delay:0.07s}
+.album-card.reveal:nth-child(3){transition-delay:0.14s}
+.album-card.reveal:nth-child(4){transition-delay:0.21s}
+.album-card.reveal:nth-child(5){transition-delay:0.28s}
+.album-card.reveal:nth-child(6){transition-delay:0.35s}
+
+/* ============================================================
+   REDUCED MOTION — per DESIGN.md §7
+   ============================================================ */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:0.01ms!important;animation-iteration-count:1!important;
+    transition-duration:0.01ms!important;scroll-behavior:auto!important;
+  }
+  .reveal,.album-card.reveal{opacity:1;transform:none;transition-delay:0s}
+  .hero__glow{display:none}
+  .hero{background:var(--bg)}
+  .hero__record{display:none}
+  .hero__title .char{opacity:1;transform:none;filter:none;animation:none}
+  .hero__subtitle,.hero__eyebrow,.hero__cards,.hero__scroll-hint{opacity:1;animation:none}
+}
+
+/* ============================================================
+   RESPONSIVE — per DESIGN.md §9
+   ============================================================ */
+@media(max-width:1024px){
+  .container{padding:0 1.5rem}
+  .nav__inner{padding:0 1.5rem}
+  .album-grid{grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));gap:1.25rem}
+  .hero__record{width:220px;height:220px;right:-30px}
+}
+
+@media(max-width:768px){
+  .container{padding:0 1.25rem}
+  .nav__inner{padding:0 1.25rem}
+  .nav{padding:0.75rem 0}
+  .nav--scrolled{padding:0.6rem 0}
+  .nav__links{display:none}
+  .nav__links--open{
+    display:flex;flex-direction:column;position:fixed;inset:0;
+    background:rgba(13,11,8,0.97);backdrop-filter:blur(16px);
+    justify-content:center;align-items:center;gap:2rem;z-index:99;
+  }
+  .nav__hamburger{display:flex;z-index:100;position:relative}
+  .album-grid{grid-template-columns:repeat(2,1fr);gap:1rem}
+  .album-grid--has-featured .album-card:first-child{grid-column:1/-1;grid-row:span 1}
+  .album-grid--has-featured .album-card:first-child .album-card__cover-wrap{aspect-ratio:16/10}
+  .hero{min-height:90svh}
+  .hero__content{padding:5rem 0.75rem 2rem}
+  .hero__cards{flex-direction:column;align-items:stretch}
+  .feat-card{max-width:none}
+  .hero__record{width:180px;height:180px;right:-40px;top:10%;opacity:0.08}
+  .era-divider{flex-wrap:wrap;gap:0.75rem}
+  .era-divider__line{min-width:40px}
+}
+
+@media(max-width:480px){
+  .album-grid{grid-template-columns:1fr 1fr;gap:0.75rem}
+  .album-card__info{padding:0.75rem}
+  .album-card__title{font-size:0.875rem}
+  .album-card__title-en{font-size:0.6875rem}
+  .era-section{padding:2.5rem 0}
+}
+
+/* ============================================================
+   MOBILE NAV OVERLAY BEHAVIOR
+   ============================================================ */
+body.nav-open{overflow:hidden}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#" class="nav__logo">TAO</a>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="#era-1" class="nav__link">音乐新潮</a></li>
+      <li><a href="#era-2" class="nav__link">巅峰之作</a></li>
+      <li><a href="#era-3" class="nav__link">持续探索</a></li>
+      <li><a href="#about" class="nav__link">关于</a></li>
+    </ul>
+    <button class="nav__hamburger" id="hamburger" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="hero">
+  <div class="hero__glow"></div>
+  <div class="hero__record" aria-hidden="true"></div>
+
+  <div class="hero__content">
+    <p class="hero__eyebrow">R&B · 教父 · 华人音乐传奇</p>
+    <h1 class="hero__title" id="heroTitle">陶喆 David Tao</h1>
+    <p class="hero__subtitle">
+      从 1997 到 2025，他用 R&B 重新定义华语流行音乐。<br>
+      每一张专辑，都是一个时代的注脚。
+    </p>
+
+    <div class="hero__cards">
+      <div class="feat-card">
+        <svg class="feat-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2a9.96 9.96 0 0 1 6.3 2.3"/>
+        </svg>
+        <div class="feat-card__label">Studio Albums</div>
+        <div class="feat-card__title">7 张录音室专辑</div>
+      </div>
+      <div class="feat-card">
+        <svg class="feat-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 20l-7-4V7l7-4 7 4v9l-7 4z"/><path d="M12 12l7-4"/><path d="M12 12v8"/><path d="M12 12L5 8"/>
+        </svg>
+        <div class="feat-card__label">金曲奖</div>
+        <div class="feat-card__title">最佳国语男歌手 · 最佳专辑</div>
+      </div>
+      <div class="feat-card">
+        <svg class="feat-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+        </svg>
+        <div class="feat-card__label">风格</div>
+        <div class="feat-card__title">R&B · 摇滚 · 灵魂乐</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll-hint">
+    <span>滚动探索</span>
+    <div class="hero__scroll-line"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ERA 1: 音乐新潮 (1997-1999)
+     ============================================================ -->
+<section class="era-section" id="era-1">
+  <div class="container">
+    <div class="era-divider reveal">
+      <span class="era-divider__label">音乐新潮</span>
+      <span class="era-divider__years">1997 — 1999</span>
+      <span class="era-divider__line"></span>
+    </div>
+    <p class="reveal reveal--fade" style="color:var(--text-secondary);max-width:600px;margin-bottom:2.5rem;font-size:0.9375rem;">
+      两张石破天惊的专辑，将纯正美式 R&B 首次完美嫁接华语流行。陶喆用他丝滑的嗓音和超前的制作，定义了"陶式 R&B"。
+    </p>
+
+    <div class="album-grid album-grid--has-featured" data-era="1">
+      <!-- 陶喆 同名专辑 -->
+      <article class="album-card album-card--glare" tabindex="0" style="opacity:1;transform:none" data-netease="https://music.163.com/#/album?id=15199">
+        <div class="album-card__cover-wrap" style="min-height:300px">
+          <img class="album-card__cover" src="picture/taozhe1997.jpg" width="400" height="400" alt="陶喆同名专辑封面" style="display:block;width:100%;height:100%;object-fit:cover">
+          <span class="badge badge--gold" style="position:absolute;top:0.75rem;left:0.75rem;">出道专辑</span>
+          <button class="album-card__play" aria-label="播放">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"/></svg>
+          </button>
+        </div>
+        <div class="album-card__info">
+          <span class="album-card__title">陶喆</span>
+          <span class="album-card__title-en">David Tao</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.25rem;">
+            <div class="stars">
+              ★★★★★
+            </div>
+            <span class="badge badge--gold">1997</span>
+          </div>
+          <p class="album-card__meta">收录《爱很简单》《飞机场的10:30》《沙滩》</p>
+        </div>
+      </article>
+
+      <!-- I'm OK -->
+      <article class="album-card album-card--glare" tabindex="0" style="opacity:1;transform:none" data-netease="https://music.163.com/#/album?id=15196">
+        <div class="album-card__cover-wrap" style="min-height:200px">
+          <img class="album-card__cover" src="picture/taozheimok.jpg" width="400" height="400" alt="I'm OK 专辑封面" style="display:block;width:100%;height:100%;object-fit:cover">
+          <button class="album-card__play" aria-label="播放">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"/></svg>
+          </button>
+        </div>
+        <div class="album-card__info">
+          <span class="album-card__title">I'm OK</span>
+          <span class="album-card__title-en">I'm OK</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.25rem;">
+            <div class="stars">
+              ★★★★★
+            </div>
+            <span class="badge badge--gold">1999</span>
+          </div>
+          <p class="album-card__meta">收录《找自己》《小镇姑娘》《普通朋友》</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ERA 2: 巅峰之作 (2002-2006)
+     ============================================================ -->
+<section class="era-section" style="background:var(--bg-warm);" id="era-2">
+  <div class="container">
+    <div class="era-divider reveal">
+      <span class="era-divider__label">巅峰之作</span>
+      <span class="era-divider__years">2002 — 2006</span>
+      <span class="era-divider__line"></span>
+    </div>
+    <p class="reveal reveal--fade" style="color:var(--text-secondary);max-width:600px;margin-bottom:2.5rem;font-size:0.9375rem;">
+      三张专辑，三次蜕变。从黑暗批判到盛世关怀，再到温柔凝视。这段时间的陶喆，每一张都是金曲奖的有力竞争者。
+    </p>
+
+    <div class="album-grid album-grid--has-featured" data-era="2">
+      <!-- 黑色柳丁 -->
+      <article class="album-card album-card--glare" tabindex="0" data-netease="https://music.163.com/#/album?id=15190">
+        <div class="album-card__cover-wrap">
+          <img class="album-card__cover" src="picture/black.jpg" width="400" height="400" alt="黑色柳丁专辑封面" style="display:block;width:100%;height:100%;object-fit:cover">
+          <span class="badge badge--new" style="position:absolute;top:0.75rem;left:0.75rem;">经典</span>
+          <button class="album-card__play" aria-label="播放">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"/></svg>
+          </button>
+        </div>
+        <div class="album-card__info">
+          <span class="album-card__title">黑色柳丁</span>
+          <span class="album-card__title-en">Black Tangerine</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.25rem;">
+            <div class="stars">
+              ★★★★★
+            </div>
+            <span class="badge badge--gold">2002</span>
+          </div>
+          <p class="album-card__meta">收录《黑色柳丁》《Melody》《Dear God》《月亮代表谁的心》</p>
+        </div>
+      </article>
+
+      <!-- 太平盛世 -->
+      <article class="album-card album-card--glare" tabindex="0" data-netease="https://music.163.com/#/album?id=15185">
+        <div class="album-card__cover-wrap">
+          <img class="album-card__cover" src="picture/safeworld.jpg" width="400" height="400" alt="太平盛世专辑封面" style="display:block;width:100%;height:100%;object-fit:cover">
+          <button class="album-card__play" aria-label="播放">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"/></svg>
+          </button>
+        </div>
+        <div class="album-card__info">
+          <span class="album-card__title">太平盛世</span>
+          <span class="album-card__title-en">The Great Leap</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.25rem;">
+            <div class="stars">
+              ★★★★★
+            </div>
+            <span class="badge badge--gold">2005</span>
+          </div>
+          <p class="album-card__meta">收录《就是爱你》《Susan 说》《爱我还是他》</p>
+        </div>
+      </article>
+
+      <!-- 太美丽 -->
+      <article class="album-card album-card--glare" tabindex="0" data-netease="https://music.163.com/#/album?id=15184">
+        <div class="album-card__cover-wrap">
+          <img class="album-card__cover" src="picture/sobeautiful.jpg" width="400" height="400" alt="太美丽专辑封面" style="display:block;width:100%;height:100%;object-fit:cover">
+          <button class="album-card__play" aria-label="播放">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"/></svg>
+          </button>
+        </div>
+        <div class="album-card__info">
+          <span class="album-card__title">太美丽</span>
+          <span class="album-card__title-en">Beautiful</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.25rem;">
+            <div class="stars">
+              ★★★★<span class="stars__empty">★</span>
+            </div>
+            <span class="badge badge--gold">2006</span>
+          </div>
+          <p class="album-card__meta">收录《今天你要嫁给我》《太美丽》《忘不了》</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ERA 3: 持续探索 (2009-2025)
+     ============================================================ -->
+<section class="era-section" id="era-3">
+  <div class="container">
+    <div class="era-divider reveal">
+      <span class="era-divider__label">持续探索</span>
+      <span class="era-divider__years">2009 — 2025</span>
+      <span class="era-divider__line"></span>
+    </div>
+    <p class="reveal reveal--fade" style="color:var(--text-secondary);max-width:600px;margin-bottom:2.5rem;font-size:0.9375rem;">
+      沉淀、转身、回归。从摇滚实验到温暖告别，陶喆在音乐道路上持续进化，从未停止探索的脚步。
+    </p>
+
+    <div class="album-grid" data-era="3">
+      <!-- 69乐章 -->
+      <article class="album-card album-card--glare" tabindex="0" data-netease="https://music.163.com/#/album?id=15181">
+        <div class="album-card__cover-wrap">
+          <img class="album-card__cover" src="picture/sixmusic.jpg" width="400" height="400" alt="69乐章专辑封面" style="display:block;width:100%;height:100%;object-fit:cover">
+          <span class="badge badge--gold" style="position:absolute;top:0.75rem;left:0.75rem;">摇滚</span>
+          <button class="album-card__play" aria-label="播放">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"/></svg>
+          </button>
+        </div>
+        <div class="album-card__info">
+          <span class="album-card__title">69 乐章</span>
+          <span class="album-card__title-en">Opus 69</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.25rem;">
+            <div class="stars">
+              ★★★★<span class="stars__empty">★</span>
+            </div>
+            <span class="badge badge--gold">2009</span>
+          </div>
+          <p class="album-card__meta">收录《火鸟功》《暗恋》《你的歌》</p>
+        </div>
+      </article>
+
+      <!-- 再见你好吗 -->
+      <article class="album-card album-card--glare" tabindex="0" data-netease="https://music.163.com/#/album?id=2397083">
+        <div class="album-card__cover-wrap">
+          <img class="album-card__cover" src="picture/goodbyebye.jpg" width="400" height="400" alt="再见你好吗专辑封面" style="display:block;width:100%;height:100%;object-fit:cover">
+          <button class="album-card__play" aria-label="播放">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"/></svg>
+          </button>
+        </div>
+        <div class="album-card__info">
+          <span class="album-card__title">再见你好吗</span>
+          <span class="album-card__title-en">Hello Goodbye</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.25rem;">
+            <div class="stars">
+              ★★★★<span class="stars__empty">★</span>
+            </div>
+            <span class="badge badge--gold">2013</span>
+          </div>
+          <p class="album-card__meta">收录《一念之间》《逗阵兄弟》《那个女孩》</p>
+        </div>
+      </article>
+
+      <!-- 空 (Stupid Pop Song) - 2024/2025 -->
+      <article class="album-card album-card--glare" tabindex="0" data-netease="https://music.163.com/#/search/m/?s=陶喆+空">
+        <div class="album-card__cover-wrap">
+          <img class="album-card__cover" src="picture/stupid.jpg" width="400" height="400" alt="最新单曲封面" style="display:block;width:100%;height:100%;object-fit:cover">
+          <span class="badge badge--new" style="position:absolute;top:0.75rem;left:0.75rem;">最新</span>
+          <button class="album-card__play" aria-label="播放">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8,5 19,12 8,19"/></svg>
+          </button>
+        </div>
+        <div class="album-card__info">
+          <span class="album-card__title">空</span>
+          <span class="album-card__title-en">Stupid Pop Song</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.25rem;">
+            <div class="stars">
+              ★★★★<span class="stars__empty">★</span>
+            </div>
+            <span class="badge badge--new">2025</span>
+          </div>
+          <p class="album-card__meta">回归单曲，陶式 R&B 的温暖回归</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT / FOOTER
+     ============================================================ -->
+<footer class="footer" id="about">
+  <div class="container container--narrow">
+    <p class="footer__text">陶喆 David Tao · 华语 R&B 教父 · 金曲奖最佳国语男歌手</p>
+    <p class="footer__credit">
+      Motion effects derived from
+      <a href="https://github.com/DavidHDev/vue-bits" target="_blank" rel="noopener">vue-bits</a>
+      by 鲍志诚 (MIT)
+    </p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // ====================================================================
+  // 1. HERO TITLE CHAR STAGGER
+  // ====================================================================
+  const heroTitle = document.getElementById('heroTitle');
+  if (heroTitle) {
+    const text = heroTitle.textContent.trim();
+    heroTitle.textContent = '';
+    [...text].forEach((char, i) => {
+      const span = document.createElement('span');
+      span.className = 'char';
+      span.textContent = char;
+      span.style.animationDelay = (0.35 + i * 0.06) + 's';
+      heroTitle.appendChild(span);
+    });
+  }
+
+  // ====================================================================
+  // 2. CURSOR GLOW TRACKING (Hero)
+  // ====================================================================
+  const hero = document.getElementById('hero');
+  if (hero && window.matchMedia('(hover: hover)').matches) {
+    hero.addEventListener('pointermove', (e) => {
+      const rect = hero.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
+      const y = ((e.clientY - rect.top) / rect.height * 100).toFixed(1);
+      hero.style.setProperty('--mx', x + '%');
+      hero.style.setProperty('--my', y + '%');
+    });
+  }
+
+  // ====================================================================
+  // 3. SCROLL REVEAL (IntersectionObserver)
+  // ====================================================================
+  function initScrollReveal(selector = '.reveal', cls = 'in-view') {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add(cls); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll(selector).forEach(el => obs.observe(el));
+  }
+  initScrollReveal();
+
+  // ====================================================================
+  // 4. GLARE TRACKING ON CARDS
+  // ====================================================================
+  document.querySelectorAll('.album-card--glare').forEach(card => {
+    if (!window.matchMedia('(hover: hover)').matches) return;
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
+      const y = ((e.clientY - rect.top) / rect.height * 100).toFixed(1);
+      card.style.setProperty('--gx', x + '%');
+      card.style.setProperty('--gy', y + '%');
+    });
+  });
+
+  // ====================================================================
+  // 4b. ALBUM CARD CLICK → 网易云音乐
+  // ====================================================================
+  document.querySelectorAll('.album-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.album-card__play')) return;
+      const url = card.dataset.netease;
+      if (url) window.open(url, '_blank', 'noopener');
+    });
+  });
+
+  // ====================================================================
+  // 6. HERO PARALLAX GLOW
+  // ====================================================================
+  const heroGlow = hero?.querySelector('.hero__glow');
+  if (heroGlow) {
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      heroGlow.style.transform = `translateY(${scrolled * 0.25}px)`;
+      heroGlow.style.opacity = Math.max(0, 1 - scrolled / 500);
+    }, { passive: true });
+  }
+
+  // ====================================================================
+  // 7. NAV SCROLL STATE
+  // ====================================================================
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('nav--scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // ====================================================================
+  // 8. MOBILE HAMBURGER
+  // ====================================================================
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('nav__links--open');
+    document.body.classList.toggle('nav-open', open);
+  });
+  navLinks.querySelectorAll('.nav__link').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('nav__links--open');
+      document.body.classList.remove('nav-open');
+    });
+  });
+});
+</script>
+
+</body>
+</html>
